@@ -1,0 +1,132 @@
+# react-native-wallet-core
+
+> Non-custodial multi-chain wallet core for React Native: keys in Rust, signing offline.
+
+Package: `@ysnksy/react-native-wallet-core` (`yarn add @ysnksy/react-native-wallet-core`, then the steps of Installation). Peer dependencies: `@solana/kit` >=3.0.0 (optional), `bitcoinjs-lib` >=7.0.0 (optional), `ethers` >=6.14.0 (optional), `react` >=18.0.0 (optional), `react-native` >=0.88.0, `viem` >=2.30.0 (optional). Subpath exports: `@ysnksy/react-native-wallet-core/jest`, `@ysnksy/react-native-wallet-core/viem`, `@ysnksy/react-native-wallet-core/ethers`, `@ysnksy/react-native-wallet-core/solana-kit`, `@ysnksy/react-native-wallet-core/bitcoinjs`, `@ysnksy/react-native-wallet-core/airgap`, `@ysnksy/react-native-wallet-core/react`, `@ysnksy/react-native-wallet-core/native`.
+
+Every error is a `WalletCoreError` with a stable `code` (Errors page). Unit tests run without the native module through `@ysnksy/react-native-wallet-core/jest` (Testing page).
+
+## Start here
+
+- [react-native-wallet-core documentation](https://ysnksy.github.io/react-native-wallet-core/docs.md): `Status: not externally audited. Read the
+> security guide before holding real funds with it.` Non-custodial, multi-chain wallet core for React Native.
+- [Security](https://ysnksy.github.io/react-native-wallet-core/security.md): `Status: not externally audited. Do not hold significant
+> funds with it until an independent security audit has been published.` This page turns the library's security model into concrete decisions for your app.
+- [Troubleshooting and FAQ](https://ysnksy.github.io/react-native-wallet-core/troubleshooting.md)
+- [Comparison](https://ysnksy.github.io/react-native-wallet-core/comparison.md): How this library relates to the usual ways of handling keys in a React Native wallet.
+
+## Getting started
+
+- [Installation](https://ysnksy.github.io/react-native-wallet-core/getting-started/installation.md)
+- [Expo](https://ysnksy.github.io/react-native-wallet-core/getting-started/expo.md): The library contains native code, so it works in Expo apps built as a development build (`expo prebuild`, `npx expo run:ios|android` or EAS Build) with SDK 58 (React Native 0.88) or later.
+- [Quick start](https://ysnksy.github.io/react-native-wallet-core/getting-started/quick-start.md): That wallet lives only in memory.
+- [Web and Node (WebAssembly)](https://ysnksy.github.io/react-native-wallet-core/getting-started/web-and-node.md): The Rust core also builds to WebAssembly, with the same API: Expo Web and React Native Web apps, browser extensions, and Node backends (signature verification, test suites) use the exact code that runs on the phone.
+
+## Recipes
+
+- [Recipes](https://ysnksy.github.io/react-native-wallet-core/recipes.md): Complete code for the common tasks, one page each.
+- [Create a wallet and back it up](https://ysnksy.github.io/react-native-wallet-core/recipes/create-and-back-up.md): The phrase is generated in Rust from OS randomness.
+- [Restore from a recovery phrase](https://ysnksy.github.io/react-native-wallet-core/recipes/restore.md): `validateMnemonic` checks the words and the checksum without deriving anything: use it for instant feedback while the user types.
+- [Unlock with biometrics, lock in the background](https://ysnksy.github.io/react-native-wallet-core/recipes/unlock-and-lock.md): Reading the phrase shows the system biometric prompt (Face ID, Touch ID or fingerprint; `createKeychainStore` also offers the passcode).
+- [Addresses on every chain](https://ysnksy.github.io/react-native-wallet-core/recipes/addresses.md): Accounts are public data: display them, cache them, send them to your backend.
+- [Sign with viem: transaction, message, EIP-712](https://ysnksy.github.io/react-native-wallet-core/recipes/evm-with-viem.md): `toViemAccount` turns the core's signer into a viem `LocalAccount`: keep viem for RPC and transaction building, the key stays in Rust.
+- [Sign a Solana transaction with @solana/kit](https://ysnksy.github.io/react-native-wallet-core/recipes/solana-with-kit.md): `toKitSigner` makes the core's signer a kit transaction and message partial signer: build the message with kit as usual, sign with `signTransactionMessageWithSigners`.
+- [Sign a Bitcoin PSBT with bitcoinjs-lib](https://ysnksy.github.io/react-native-wallet-core/recipes/bitcoin-psbt.md): `signBitcoinjsPsbt` signs the inputs that belong to the wallet (matched by `bip32Derivation`) and returns the result, with a new `Psbt` in `signed`.
+- [Test your screens with the Jest mock](https://ysnksy.github.io/react-native-wallet-core/recipes/testing.md): `createMemoryStore` stands in for the Keychain.
+- [Integrations](https://ysnksy.github.io/react-native-wallet-core/recipes/integrations.md): How the recipes fit into an app's navigation and state.
+
+## Guides
+
+- [Core concepts](https://ysnksy.github.io/react-native-wallet-core/guides/concepts.md): What you need to know to use the library well.
+- [Wallets and accounts](https://ysnksy.github.io/react-native-wallet-core/guides/wallets-and-accounts.md): `Wallet` is the HD wallet: one recovery phrase, every chain, any number of accounts.
+- [Secure storage](https://ysnksy.github.io/react-native-wallet-core/guides/secure-storage.md): The Rust core stores nothing.
+- [Importing and exporting](https://ysnksy.github.io/react-native-wallet-core/guides/import-export.md): Besides HD wallets, the library imports and exports single private keys and Ethereum keystores, in the formats other wallets use.
+- [Integration patterns](https://ysnksy.github.io/react-native-wallet-core/guides/integration-patterns.md): Patterns for wiring the library into a real app.
+- [Message signatures: sign, verify, recover](https://ysnksy.github.io/react-native-wallet-core/guides/signatures.md): Every chain can sign a message (proof of ownership, sign-in) and verify one.
+- [Preview before signing](https://ysnksy.github.io/react-native-wallet-core/guides/signing-previews.md): `payloadHash` is a chain-specific digest or fingerprint: for example, an EVM signing digest, a Solana message hash, a Tron transaction ID, or a hash of the canonical PSBT.
+- [Air-gapped signing over QR](https://ysnksy.github.io/react-native-wallet-core/guides/air-gapped-signing.md): The `/airgap` API encodes and decodes Blockchain Commons UR (BC-UR) frames.
+- [Backups: SLIP-39 shares and BIP-85 child wallets](https://ysnksy.github.io/react-native-wallet-core/guides/backups.md)
+- [Output descriptors and multisig](https://ysnksy.github.io/react-native-wallet-core/guides/multisig-and-descriptors.md)
+- [Library adapters: viem, ethers, @solana/kit, bitcoinjs-lib](https://ysnksy.github.io/react-native-wallet-core/guides/adapters.md): Each adapter is a subpath of the package; it needs the library as a peer dependency, and only the apps that import it pay for it.
+- [Testing apps that use the library](https://ysnksy.github.io/react-native-wallet-core/guides/testing.md)
+
+## Chains
+
+- [Bitcoin, Litecoin, Dogecoin, Dash, DigiByte, Ravencoin](https://ysnksy.github.io/react-native-wallet-core/chains/bitcoin.md): The six UTXO chains share one API: `UtxoSigner` for a single address, and `Wallet.signPsbt` for a whole wallet.
+- [Ethereum and EVM chains](https://ysnksy.github.io/react-native-wallet-core/chains/ethereum.md): `'ethereum'` covers Ethereum and every EVM-compatible chain: Polygon, Arbitrum, Optimism, Base, BNB Chain, Avalanche C-Chain, and testnets.
+- [Solana](https://ysnksy.github.io/react-native-wallet-core/chains/solana.md): Solana uses ed25519 keys derived with SLIP-0010.
+- [Stellar](https://ysnksy.github.io/react-native-wallet-core/chains/stellar.md): Stellar uses ed25519 keys derived with SLIP-0010 on the SEP-0005 path.
+- [Tron](https://ysnksy.github.io/react-native-wallet-core/chains/tron.md): Tron uses secp256k1 keys, like Ethereum, with Base58Check `T…` addresses.
+- [Cosmos SDK](https://ysnksy.github.io/react-native-wallet-core/chains/cosmos.md): Cosmos SDK chains (Cosmos Hub, Osmosis, Celestia, dYdX, Injective, Sei, Akash…) use secp256k1 keys and bech32 addresses with a chain-specific prefix.
+
+## Reference
+
+- [API reference](https://ysnksy.github.io/react-native-wallet-core/reference/api.md): Everything exported by `@ysnksy/react-native-wallet-core`.
+- [Errors](https://ysnksy.github.io/react-native-wallet-core/reference/errors.md): Every failure thrown by the library is a `WalletCoreError` with a stable `code`.
+- [Glossary](https://ysnksy.github.io/react-native-wallet-core/reference/glossary.md): Account (BIP-44 sense). A branch of the HD tree (`m/purpose'/coin'/account'`) grouping addresses.
+- [Migrating from 0.3 to 1.0](https://ysnksy.github.io/react-native-wallet-core/migration.md): 1.0 fixed the public API (it was prepared as 0.4, never released under that number).
+
+## API reference (generated from the types)
+
+- [assertPsbtResponseMatchesRequest()](https://ysnksy.github.io/react-native-wallet-core/api/adapters/bitcoinjs/functions/assertPsbtResponseMatchesRequest.md): `assertPsbtResponseMatchesRequest(request, response): void` Refuse a hardware-wallet PSBT response if its unsigned transaction differs from the request.
+- [combinePsbtResponse()](https://ysnksy.github.io/react-native-wallet-core/api/adapters/bitcoinjs/functions/combinePsbtResponse.md): `combinePsbtResponse(request, response): Psbt` Verify the transaction match, then combine signatures into a request copy.
+- [signBitcoinjsPsbt()](https://ysnksy.github.io/react-native-wallet-core/api/adapters/bitcoinjs/functions/signBitcoinjsPsbt.md): `signBitcoinjsPsbt(signer, psbt, options?): SignedPsbt & object` Signs the inputs of a bitcoinjs `Psbt` that belong to `signer` (a `Wallet`, matched by `bip32Derivation`, or a `UtxoSigner`).
+- [WalletCoreEthersSigner\<S\>](https://ysnksy.github.io/react-native-wallet-core/api/adapters/ethers/classes/WalletCoreEthersSigner.md): `signer`: an `EthereumSigner` by default, or any object with its `address` and signing methods; `S` keeps its type on `.signer`.
+- [toKitSigner()](https://ysnksy.github.io/react-native-wallet-core/api/adapters/solanaKit/functions/toKitSigner.md): `toKitSigner(signer): KitSigner` Wraps a `SolanaSigner` as a kit signer, for `signTransactionMessageWithSigners` and friends.
+- [toViemAccount()](https://ysnksy.github.io/react-native-wallet-core/api/adapters/viem/functions/toViemAccount.md): `toViemAccount(signer): object` `signer`: an `EthereumSigner`, or any object with its `address`, `publicKey` and signing methods.
+- [AirGapQrDecoder](https://ysnksy.github.io/react-native-wallet-core/api/airgap/classes/AirGapQrDecoder.md): Incremental, bounded decoder for BC-UR fountain frames from a camera.
+- [AirGapQrEncoder](https://ysnksy.github.io/react-native-wallet-core/api/airgap/classes/AirGapQrEncoder.md): Encoder facade for animated QR renderers.
+- [createEip4527SignRequest()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/createEip4527SignRequest.md): `createEip4527SignRequest(options): object` Build an EIP-4527 `eth-sign-request`.
+- [decodeCryptoAccountUrPayload()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/decodeCryptoAccountUrPayload.md): `decodeCryptoAccountUrPayload(payload): ImportedCryptoAccount` Decode `crypto-account` to public watch-only descriptors and fingerprint.
+- [decodeCryptoHdKeyUrPayload()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/decodeCryptoHdKeyUrPayload.md): `decodeCryptoHdKeyUrPayload(payload): ImportedCryptoHdKey` Decode an EIP-4527 `crypto-hdkey` as a watch-only extended public key.
+- [decodeCryptoPsbtUrPayload()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/decodeCryptoPsbtUrPayload.md): `decodeCryptoPsbtUrPayload(payload): string` Decode the CBOR payload from a completed `crypto-psbt` scan to base64.
+- [decodeEip4527SignatureUrPayload()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/decodeEip4527SignatureUrPayload.md): `decodeEip4527SignatureUrPayload(payload, expectedRequestId): ImportedEip4527Signature` Decode an EIP-4527 response and require it to match this signing request UUID.
+- [encodeCryptoPsbtUr()](https://ysnksy.github.io/react-native-wallet-core/api/airgap/functions/encodeCryptoPsbtUr.md): `encodeCryptoPsbtUr(psbtBase64, options?): AirGapQrEncoder` Encode a base64 PSBT as animated `ur:crypto-psbt` fragments.
+- [CosmosSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/CosmosSigner.md): Signs for one Cosmos SDK account: `SIGN_MODE_DIRECT` transactions, legacy Amino JSON sign docs and ADR-036 messages.
+- [EthereumSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/EthereumSigner.md): Signs for Ethereum and every EVM chain (the network is the transaction's `chainId`): transactions of every type, EIP-191 messages, EIP-712 typed data and EIP-7702 authorizations.
+- [SolanaSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/SolanaSigner.md): Signs Solana transactions (legacy and v0, base64 wire format) and off-chain messages with one ed25519 key.
+- [StellarSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/StellarSigner.md): Signs Stellar transaction envelopes (base64 XDR) and SEP-53 messages with one ed25519 key.
+- [TronSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/TronSigner.md): Signs Tron transactions (`raw_data_hex`, as TronWeb builds them) and TIP-191 messages with one secp256k1 key.
+- [UtxoSigner](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/UtxoSigner.md): Signs for one key of a Bitcoin-like chain (Bitcoin, Litecoin, Dogecoin, Dash, DigiByte, Ravencoin): PSBTs and messages (BIP-322 or legacy `signmessage`).
+- [Wallet](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/Wallet.md): Hierarchical deterministic wallet (BIP-32 / SLIP-0010) built from a BIP-39 recovery phrase.
+- [WalletCoreError](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/WalletCoreError.md): The only error type the library throws.
+- [WalletVault](https://ysnksy.github.io/react-native-wallet-core/api/index/classes/WalletVault.md): Stores recovery phrases and imported private keys in a `SecureStore`, one item per wallet id.
+- [bip39EnglishWordlist()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/bip39EnglishWordlist.md): `bip39EnglishWordlist(): readonly string[]` The 2048 words of the English BIP-39 wordlist, in index order: the list `generateMnemonic` draws from and `validateMnemonic` accepts.
+- [bip39Wordlist()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/bip39Wordlist.md): `bip39Wordlist(language?): readonly string[]` The selected BIP-39 wordlist in index order, cached and frozen.
+- [createExpoSecureStore()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/createExpoSecureStore.md): `createExpoSecureStore(store, options?): SecureStore` `SecureStore` backed by expo-secure-store.
+- [createHardwareStore()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/createHardwareStore.md): `createHardwareStore(options?): SecureStore` A `SecureStore` backed by the device's secure hardware.
+- [createKeychainStore()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/createKeychainStore.md): `createKeychainStore(keychain, options?): SecureStore` `SecureStore` backed by react-native-keychain.
+- [createMemoryStore()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/createMemoryStore.md): `createMemoryStore(): SecureStore` In-memory `SecureStore`, for tests and storybooks only: nothing is encrypted and nothing survives a reload.
+- [descriptorAddress()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/descriptorAddress.md): `descriptorAddress(chain, descriptor, options?): string` Address of a descriptor at `index` (ranged descriptors).
+- [descriptorChecksum()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/descriptorChecksum.md): `descriptorChecksum(descriptor): string` The descriptor with its BIP-380 checksum appended (or checked).
+- [generateMnemonic()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/generateMnemonic.md): `generateMnemonic(words?, language?): string` New BIP-39 recovery phrase from OS randomness.
+- [getCosmosNetwork()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/getCosmosNetwork.md): `getCosmosNetwork(chainId): CosmosNetwork \| undefined` The known network with this chain id, or `undefined`.
+- [getEvmNetwork()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/getEvmNetwork.md): `getEvmNetwork(chainId): EvmNetwork \| undefined` The known network with this chain id, or `undefined` (an unknown id is not an error: any EVM chain can be signed for).
+- [importKeystore()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/importKeystore.md): `importKeystore(json, password, options?): Promise\<EthereumSigner\>` Imports an Ethereum Web3 Secret Storage v3 keystore (geth, MetaMask, MEW).
+- [importPrivateKey()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/importPrivateKey.md): `importPrivateKey\<C\>(chain, privateKey, options?): SignerFor\<C\>` Imports a single private key: - `ethereum`, `tron`: 64 hex characters, `0x` optional - `solana`: base58 64-byte keypair (Phantom) or JSON array (solana-keygen) - `bitcoin`, `litecoin`, `dogecoin`, `dash`, `digibyte`, `ravencoin`: WIF - `cosmos`: 64 hex characters, under the options' prefix and key type - `stellar`: secret seed `S…`
+- [initialize()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/initialize.md): `initialize(wasm?): Promise\<void\>` Loads the Rust core.
+- [isHardwareStoreAvailable()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/isHardwareStoreAvailable.md): `isHardwareStoreAvailable(): Promise\<\{ available: boolean; level: HardwareSecurityLevel; \}\>` Whether this device has a hardware-backed key store, and which one.
+- [isValidAddress()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/isValidAddress.md)
+- [isWalletCoreError()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/isWalletCoreError.md): `isWalletCoreError(e, code?): e is WalletCoreError` Type guard usable across bundles and realms (does not rely on `instanceof`).
+- [multisigDescriptor()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/multisigDescriptor.md): `multisigDescriptor(threshold, keys, options?): string` `wsh(sortedmulti(k, …))` P2WSH or `tr(NUMS,multi_a(k, …))` Taproot script-path descriptor (with checksum), from the cosigners' `Wallet.exportMultisigKey` keys: BIP-48 for P2WSH and BIP-87 for Taproot.
+- [parseAddress()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/parseAddress.md): `parseAddress(address): AddressMatch[]` Every chain, network and output kind `address` is valid on, for a pasted or scanned address.
+- [recoverAuthorizationSigner()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/recoverAuthorizationSigner.md): `recoverAuthorizationSigner(authorization): string` Account that signed an EIP-7702 authorization (its `authority`).
+- [recoverMessageSigner()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/recoverMessageSigner.md): `recoverMessageSigner(chain, message, signature): string` Address that produced an EIP-191 (`personal_sign`) or TIP-191 (Tron) message signature.
+- [recoverTransactionSigner()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/recoverTransactionSigner.md): `recoverTransactionSigner(rawTransaction): object` Sender and hash of a signed EVM transaction (legacy, EIP-2930, EIP-1559 or EIP-7702; EIP-4844 is refused), `0x`-hex.
+- [recoverTypedDataSigner()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/recoverTypedDataSigner.md): `recoverTypedDataSigner(typedData, signature): string` Address that signed EIP-712 typed data (`eth_signTypedData_v4`).
+- [toChecksumAddress()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/toChecksumAddress.md): `toChecksumAddress(address, options?): string` The checksummed (mixed-case) form of an EVM address, to display it.
+- [validateMnemonic()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/validateMnemonic.md): `validateMnemonic(mnemonic, language?): boolean` True when the phrase is valid for the selected BIP-39 wordlist.
+- [validateSlip39Share()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/validateSlip39Share.md): `validateSlip39Share(share): boolean` True when `share` is a well-formed SLIP-39 share (wordlist, length, checksum).
+- [verifyMessage()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/verifyMessage.md): `verifyMessage(chain, address, message, signature, options?): boolean` True when `signature` is a valid signature of `message` by `address` on `chain`.
+- [verifyUtxoMessage()](https://ysnksy.github.io/react-native-wallet-core/api/index/functions/verifyUtxoMessage.md): `verifyUtxoMessage(chain, address, message, signature, options?): UtxoVerification` Detailed BIP-322 / legacy verification on Bitcoin-like chains.
+- [useWallet()](https://ysnksy.github.io/react-native-wallet-core/api/react/functions/useWallet.md): `useWallet(): WalletSession` The session of the nearest `WalletProvider`; throws outside of one.
+- [WalletProvider()](https://ysnksy.github.io/react-native-wallet-core/api/react/functions/WalletProvider.md): `WalletProvider(__namedParameters): Element` Holds one wallet of a `WalletVault` for the subtree, and locks it when unmounted, hidden or pointed at another vault or id.
+
+## Contributing (working on the library itself)
+
+- [Architecture](https://ysnksy.github.io/react-native-wallet-core/internals/architecture.md): How the pieces fit, for contributors and for reviewers who want to know where a secret goes.
+- [Development](https://ysnksy.github.io/react-native-wallet-core/contributing/development.md): Building, testing and changing the library from source.
+- [Versioning policy](https://ysnksy.github.io/react-native-wallet-core/contributing/versioning.md): The npm package and the Rust core share one version (`coreVersion()` returns it; a Rust test fails if they diverge).
+- [Releasing](https://ysnksy.github.io/react-native-wallet-core/contributing/releasing.md): Releases are cut automatically by semantic-release on `main`.
+- [Reproducible builds](https://ysnksy.github.io/react-native-wallet-core/contributing/reproducible-builds.md): The native libraries shipped in the package can be rebuilt from the tagged sources and compared bit for bit with the released ones.
+- [Adding a chain](https://ysnksy.github.io/react-native-wallet-core/contributing/adding-a-chain.md): Chains are independent modules: a new one touches the Rust core, the HD wallet, and the TypeScript facade, and nothing else.

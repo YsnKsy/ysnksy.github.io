@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkreact_native_wallet_core_website)?self.webpackChunkreact_native_wallet_core_website:self.webpackChunkreact_native_wallet_core_website=[]).push([[1235],{88552(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);

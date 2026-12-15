@@ -1,0 +1,1 @@
+(Array.isArray(self.webpackChunkreact_native_wallet_core_website)?self.webpackChunkreact_native_wallet_core_website:self.webpackChunkreact_native_wallet_core_website=[]).push([[5741],{45741(){}}]);

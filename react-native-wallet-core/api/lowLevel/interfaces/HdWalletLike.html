@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-api docs-version-current docs-doc-page docs-doc-id-lowLevel/interfaces/HdWalletLike" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Interface: HdWalletLike | react-native-wallet-core</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-api-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-api-current"><meta data-rh="true" property="og:title" content="Interface: HdWalletLike | react-native-wallet-core"><meta data-rh="true" name="description" content="Defined in7291"><meta data-rh="true" property="og:description" content="Defined in7291"><link data-rh="true" rel="icon" href="/react-native-wallet-core/img/logo.svg"><link data-rh="true" rel="canonical" href="https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike"><link data-rh="true" rel="alternate" href="https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike" hreflang="en"><link data-rh="true" rel="alternate" href="https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"/native (experimental)","item":"https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/"},{"@type":"ListItem","position":2,"name":"HdWalletLike","item":"https://ysnksy.github.io/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike"}]}</script><link rel="stylesheet" href="/react-native-wallet-core/assets/css/styles.419cbf6d.css">
+<script src="/react-native-wallet-core/assets/js/runtime~main.2524ab8f.js" defer="defer"></script>
+<script src="/react-native-wallet-core/assets/js/main.955fb660.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/react-native-wallet-core/img/logo.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/react-native-wallet-core/"><div class="navbar__logo"><img src="/react-native-wallet-core/img/logo.svg" alt="" class="themedComponent_mlkZ themedComponent--light_NVdE" height="28" width="28"><img src="/react-native-wallet-core/img/logo.svg" alt="" class="themedComponent_mlkZ themedComponent--dark_xIcU" height="28" width="28"></div><b class="navbar__title text--truncate">react-native-wallet-core</b></a><a class="navbar__item navbar__link" href="/react-native-wallet-core/docs">Docs</a><a class="navbar__item navbar__link" href="/react-native-wallet-core/recipes">Recipes</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/react-native-wallet-core/api">API</a><a class="navbar__item navbar__link" href="/react-native-wallet-core/security">Security</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/react-native-wallet-core/api"><span class="linkLabel_WmDU">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="true" href="/react-native-wallet-core/api/index/classes/CosmosSigner"><span class="categoryLinkLabel_W154">Core</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/index/classes/CosmosSigner"><span class="categoryLinkLabel_W154">Classes</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/index/interfaces/Account"><span class="categoryLinkLabel_W154">Interfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/index/type-aliases/AccountsOptions"><span class="categoryLinkLabel_W154">Type aliases</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/index/variables/CHAINS"><span class="categoryLinkLabel_W154">Variables</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/index/functions/bip39EnglishWordlist"><span class="categoryLinkLabel_W154">Functions</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/react-native-wallet-core/api/jest"><span class="linkLabel_WmDU">/jest</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/react-native-wallet-core/api/airgap"><span class="categoryLinkLabel_W154">/airgap</span></a><button aria-label="Expand sidebar category &#x27;/airgap&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/react-native-wallet-core/api/react"><span class="categoryLinkLabel_W154">/react</span></a><button aria-label="Expand sidebar category &#x27;/react&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/react-native-wallet-core/api/lowLevel"><span class="categoryLinkLabel_W154">/native (experimental)</span></a><button aria-label="Collapse sidebar category &#x27;/native (experimental)&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/lowLevel/classes/CosmosSigner"><span class="categoryLinkLabel_W154">Classes</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/CosmosSignerLike"><span class="categoryLinkLabel_W154">Interfaces</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/CosmosSignerLike"><span class="linkLabel_WmDU">CosmosSignerLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/EvmSignerLike"><span class="linkLabel_WmDU">EvmSignerLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/HdWalletLike"><span class="linkLabel_WmDU">HdWalletLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/SolanaSignerLike"><span class="linkLabel_WmDU">SolanaSignerLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/StellarSignerLike"><span class="linkLabel_WmDU">StellarSignerLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/TronSignerLike"><span class="linkLabel_WmDU">TronSignerLike</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/react-native-wallet-core/api/lowLevel/interfaces/UtxoSignerLike"><span class="linkLabel_WmDU">UtxoSignerLike</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/lowLevel/enumerations/Bip39Language"><span class="categoryLinkLabel_W154">Enumerations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/lowLevel/type-aliases/CosmosSignerInterface"><span class="categoryLinkLabel_W154">Type aliases</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/lowLevel/variables/DerivedPublicKey"><span class="categoryLinkLabel_W154">Variables</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/react-native-wallet-core/api/lowLevel/functions/bip39EnglishWordlist"><span class="categoryLinkLabel_W154">Functions</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/react-native-wallet-core/api/adapters/viem"><span class="categoryLinkLabel_W154">Adapters</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/react-native-wallet-core/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/react-native-wallet-core/api/lowLevel"><span>/native (experimental)</span></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Interfaces</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">HdWalletLike</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Interface: HdWalletLike</h1></header>
+<p>Defined in: <span>generated/wallet_core.ts:7291</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="methods">Methods<a href="#methods" class="hash-link" aria-label="Direct link to Methods" title="Direct link to Methods" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivebip85hex">deriveBip85Hex()<a href="#derivebip85hex" class="hash-link" aria-label="Direct link to deriveBip85Hex()" title="Direct link to deriveBip85Hex()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveBip85Hex</strong>(<code>numBytes</code>, <code>index</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7295</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>BIP-85 raw entropy, <code>num_bytes</code> (16 to 64) as hex.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters">Parameters<a href="#parameters" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="numbytes">numBytes<a href="#numbytes" class="hash-link" aria-label="Direct link to numBytes" title="Direct link to numBytes" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="index">index<a href="#index" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns">Returns<a href="#returns" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivebip85mnemonic">deriveBip85Mnemonic()<a href="#derivebip85mnemonic" class="hash-link" aria-label="Direct link to deriveBip85Mnemonic()" title="Direct link to deriveBip85Mnemonic()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveBip85Mnemonic</strong>(<code>words</code>, <code>index</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7301</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>BIP-85 child recovery phrase (English, 12 to 24 words) number
+<code>index</code>. Deterministic: this wallet&#x27;s backup restores every child.
+Gate behind user authentication, like <code>exportMnemonic</code>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-1">Parameters<a href="#parameters-1" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="words">words<a href="#words" class="hash-link" aria-label="Direct link to words" title="Direct link to words" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="index-1">index<a href="#index-1" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-1">Returns<a href="#returns-1" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivebip85mnemonicinlanguage">deriveBip85MnemonicInLanguage()<a href="#derivebip85mnemonicinlanguage" class="hash-link" aria-label="Direct link to deriveBip85MnemonicInLanguage()" title="Direct link to deriveBip85MnemonicInLanguage()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveBip85MnemonicInLanguage</strong>(<code>words</code>, <code>index</code>, <code>language</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7305</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Same as deriveBip85Mnemonic, with the selected BIP-39 wordlist.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-2">Parameters<a href="#parameters-2" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="words-1">words<a href="#words-1" class="hash-link" aria-label="Direct link to words" title="Direct link to words" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="index-2">index<a href="#index-2" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="language">language<a href="#language" class="hash-link" aria-label="Direct link to language" title="Direct link to language" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/Bip39Language"><code>Bip39Language</code></a></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-2">Returns<a href="#returns-2" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivebip85wif">deriveBip85Wif()<a href="#derivebip85wif" class="hash-link" aria-label="Direct link to deriveBip85Wif()" title="Direct link to deriveBip85Wif()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveBip85Wif</strong>(<code>index</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7313</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>BIP-85 HD-seed WIF (Bitcoin Core <code>sethdseed</code>).</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-3">Parameters<a href="#parameters-3" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="index-3">index<a href="#index-3" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-3">Returns<a href="#returns-3" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivebip85xprv">deriveBip85Xprv()<a href="#derivebip85xprv" class="hash-link" aria-label="Direct link to deriveBip85Xprv()" title="Direct link to deriveBip85Xprv()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveBip85Xprv</strong>(<code>index</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7317</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>BIP-85 child master <code>xprv</code>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-4">Parameters<a href="#parameters-4" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="index-4">index<a href="#index-4" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-4">Returns<a href="#returns-4" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivecosmosaddress">deriveCosmosAddress()<a href="#derivecosmosaddress" class="hash-link" aria-label="Direct link to deriveCosmosAddress()" title="Direct link to deriveCosmosAddress()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveCosmosAddress</strong>(<code>path</code>, <code>prefix</code>, <code>keyType</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7321</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Bech32 Cosmos address at <code>path</code> without creating a signer.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-5">Parameters<a href="#parameters-5" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path">path<a href="#path" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="prefix">prefix<a href="#prefix" class="hash-link" aria-label="Direct link to prefix" title="Direct link to prefix" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="keytype">keyType<a href="#keytype" class="hash-link" aria-label="Direct link to keyType" title="Direct link to keyType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/CosmosKeyType"><code>CosmosKeyType</code></a></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-5">Returns<a href="#returns-5" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivecosmossigner">deriveCosmosSigner()<a href="#derivecosmossigner" class="hash-link" aria-label="Direct link to deriveCosmosSigner()" title="Direct link to deriveCosmosSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveCosmosSigner</strong>(<code>path</code>, <code>prefix</code>, <code>keyType</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/CosmosSignerLike"><code>CosmosSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7331</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Cosmos account at <code>path</code> (see <code>cosmosDefaultPath</code>) under the bech32
+<code>prefix</code> of the chain (<code>cosmos</code>, <code>osmo</code>, <code>inj</code>…). The signer owns a
+copy of the key: destroy it separately.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-6">Parameters<a href="#parameters-6" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-1">path<a href="#path-1" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="prefix-1">prefix<a href="#prefix-1" class="hash-link" aria-label="Direct link to prefix" title="Direct link to prefix" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="keytype-1">keyType<a href="#keytype-1" class="hash-link" aria-label="Direct link to keyType" title="Direct link to keyType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/CosmosKeyType"><code>CosmosKeyType</code></a></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-6">Returns<a href="#returns-6" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/CosmosSignerLike"><code>CosmosSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deriveevmsigner">deriveEvmSigner()<a href="#deriveevmsigner" class="hash-link" aria-label="Direct link to deriveEvmSigner()" title="Direct link to deriveEvmSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveEvmSigner</strong>(<code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/EvmSignerLike"><code>EvmSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7341</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Ethereum/EVM account at <code>path</code> (see <code>evmDefaultPath</code>). The returned
+signer owns a copy of the account key and outlives <code>destroy()</code> on this
+wallet: destroy it separately.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-7">Parameters<a href="#parameters-7" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-2">path<a href="#path-2" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-7">Returns<a href="#returns-7" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/EvmSignerLike"><code>EvmSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivepublickey">derivePublicKey()<a href="#derivepublickey" class="hash-link" aria-label="Direct link to derivePublicKey()" title="Direct link to derivePublicKey()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>derivePublicKey</strong>(<code>curve</code>, <code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/DerivedPublicKey"><code>DerivedPublicKey</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7345</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Derives the public key at <code>path</code> (e.g. <code>m/44&#x27;/60&#x27;/0&#x27;/0/0</code>).</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-8">Parameters<a href="#parameters-8" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="curve">curve<a href="#curve" class="hash-link" aria-label="Direct link to curve" title="Direct link to curve" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/Curve"><code>Curve</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-3">path<a href="#path-3" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-8">Returns<a href="#returns-8" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/DerivedPublicKey"><code>DerivedPublicKey</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivesolanaaddress">deriveSolanaAddress()<a href="#derivesolanaaddress" class="hash-link" aria-label="Direct link to deriveSolanaAddress()" title="Direct link to deriveSolanaAddress()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveSolanaAddress</strong>(<code>path</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7349</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Base58 Solana address at <code>path</code> without creating a signer.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-9">Parameters<a href="#parameters-9" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-4">path<a href="#path-4" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-9">Returns<a href="#returns-9" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivesolanasigner">deriveSolanaSigner()<a href="#derivesolanasigner" class="hash-link" aria-label="Direct link to deriveSolanaSigner()" title="Direct link to deriveSolanaSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveSolanaSigner</strong>(<code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/SolanaSignerLike"><code>SolanaSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7356</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Solana account at <code>path</code> (SLIP-0010 ed25519, hardened segments only).
+<code>solanaDefaultPath</code> gives the Phantom/Solflare layout
+<code>m/44&#x27;/501&#x27;/{i}&#x27;/0&#x27;</code>; <code>solana-keygen</code> and Ledger use <code>m/44&#x27;/501&#x27;/{i}&#x27;</code>.
+The signer owns a copy of the key: destroy it separately.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-10">Parameters<a href="#parameters-10" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-5">path<a href="#path-5" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-10">Returns<a href="#returns-10" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/SolanaSignerLike"><code>SolanaSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivestellaraddress">deriveStellarAddress()<a href="#derivestellaraddress" class="hash-link" aria-label="Direct link to deriveStellarAddress()" title="Direct link to deriveStellarAddress()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveStellarAddress</strong>(<code>path</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7360</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p><code>G…</code> Stellar address at <code>path</code> without creating a signer.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-11">Parameters<a href="#parameters-11" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-6">path<a href="#path-6" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-11">Returns<a href="#returns-11" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivestellarsigner">deriveStellarSigner()<a href="#derivestellarsigner" class="hash-link" aria-label="Direct link to deriveStellarSigner()" title="Direct link to deriveStellarSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveStellarSigner</strong>(<code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/StellarSignerLike"><code>StellarSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7365</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Stellar account at <code>path</code> (see <code>stellarDefaultPath</code>). The signer
+owns a copy of the key: destroy it separately.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-12">Parameters<a href="#parameters-12" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-7">path<a href="#path-7" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-12">Returns<a href="#returns-12" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/StellarSignerLike"><code>StellarSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivetronaddress">deriveTronAddress()<a href="#derivetronaddress" class="hash-link" aria-label="Direct link to deriveTronAddress()" title="Direct link to deriveTronAddress()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveTronAddress</strong>(<code>path</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7369</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Tron <code>T…</code> address at <code>path</code> without creating a signer.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-13">Parameters<a href="#parameters-13" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-8">path<a href="#path-8" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-13">Returns<a href="#returns-13" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="derivetronsigner">deriveTronSigner()<a href="#derivetronsigner" class="hash-link" aria-label="Direct link to deriveTronSigner()" title="Direct link to deriveTronSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveTronSigner</strong>(<code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/TronSignerLike"><code>TronSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7374</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Tron account at <code>path</code> (see <code>tronDefaultPath</code>). The signer owns a
+copy of the key: destroy it separately.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-14">Parameters<a href="#parameters-14" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-9">path<a href="#path-9" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-14">Returns<a href="#returns-14" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/TronSignerLike"><code>TronSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deriveutxoaddress">deriveUtxoAddress()<a href="#deriveutxoaddress" class="hash-link" aria-label="Direct link to deriveUtxoAddress()" title="Direct link to deriveUtxoAddress()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveUtxoAddress</strong>(<code>coin</code>, <code>network</code>, <code>addressType</code>, <code>path</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7378</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Address at <code>path</code> (see <code>utxoDefaultPath</code>) without creating a signer.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-15">Parameters<a href="#parameters-15" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="coin">coin<a href="#coin" class="hash-link" aria-label="Direct link to coin" title="Direct link to coin" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoCoin"><code>UtxoCoin</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="network">network<a href="#network" class="hash-link" aria-label="Direct link to network" title="Direct link to network" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoNetwork"><code>UtxoNetwork</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="addresstype">addressType<a href="#addresstype" class="hash-link" aria-label="Direct link to addressType" title="Direct link to addressType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoAddressType"><code>UtxoAddressType</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-10">path<a href="#path-10" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-15">Returns<a href="#returns-15" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deriveutxosigner">deriveUtxoSigner()<a href="#deriveutxosigner" class="hash-link" aria-label="Direct link to deriveUtxoSigner()" title="Direct link to deriveUtxoSigner()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>deriveUtxoSigner</strong>(<code>coin</code>, <code>network</code>, <code>addressType</code>, <code>path</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/UtxoSignerLike"><code>UtxoSignerLike</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7388</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Single-address signer at <code>path</code>, owning a copy of the key (destroy it
+separately). To spend from several addresses at once, use <code>signPsbt</code>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-16">Parameters<a href="#parameters-16" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="coin-1">coin<a href="#coin-1" class="hash-link" aria-label="Direct link to coin" title="Direct link to coin" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoCoin"><code>UtxoCoin</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-1">network<a href="#network-1" class="hash-link" aria-label="Direct link to network" title="Direct link to network" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoNetwork"><code>UtxoNetwork</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="addresstype-1">addressType<a href="#addresstype-1" class="hash-link" aria-label="Direct link to addressType" title="Direct link to addressType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoAddressType"><code>UtxoAddressType</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-11">path<a href="#path-11" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-16">Returns<a href="#returns-16" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/interfaces/UtxoSignerLike"><code>UtxoSignerLike</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="destroy">destroy()<a href="#destroy" class="hash-link" aria-label="Direct link to destroy()" title="Direct link to destroy()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>destroy</strong>(): <code>void</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7397</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Wipes all secrets. Every later call fails with <code>WalletDestroyed</code>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-17">Returns<a href="#returns-17" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>void</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportmnemonic">exportMnemonic()<a href="#exportmnemonic" class="hash-link" aria-label="Direct link to exportMnemonic()" title="Direct link to exportMnemonic()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>exportMnemonic</strong>(): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7402</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Returns the mnemonic for backup. Callers should gate this behind
+user authentication (biometrics) and never log it.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-18">Returns<a href="#returns-18" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportmultisigkey">exportMultisigKey()<a href="#exportmultisigkey" class="hash-link" aria-label="Direct link to exportMultisigKey()" title="Direct link to exportMultisigKey()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>exportMultisigKey</strong>(<code>coin</code>, <code>network</code>, <code>account</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7409</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>This wallet&#x27;s cosigner key for a P2WSH multisig (BIP-48, script type
+2): <code>[fingerprint/48&#x27;/coin&#x27;/account&#x27;/2&#x27;]xpub…</code>. Exchange these with
+the other cosigners, then build the wallet with
+<code>utxoMultisigDescriptor</code>; <code>signPsbt</code> signs its inputs.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-17">Parameters<a href="#parameters-17" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="coin-2">coin<a href="#coin-2" class="hash-link" aria-label="Direct link to coin" title="Direct link to coin" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoCoin"><code>UtxoCoin</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-2">network<a href="#network-2" class="hash-link" aria-label="Direct link to network" title="Direct link to network" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoNetwork"><code>UtxoNetwork</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="account">account<a href="#account" class="hash-link" aria-label="Direct link to account" title="Direct link to account" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-19">Returns<a href="#returns-19" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportutxoaccountxpub">exportUtxoAccountXpub()<a href="#exportutxoaccountxpub" class="hash-link" aria-label="Direct link to exportUtxoAccountXpub()" title="Direct link to exportUtxoAccountXpub()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>exportUtxoAccountXpub</strong>(<code>coin</code>, <code>network</code>, <code>addressType</code>, <code>account</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7420</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Account extended public key with its SLIP-132 prefix: <code>xpub</code>/<code>ypub</code>/
+<code>zpub</code> (Bitcoin), <code>Ltub</code>/<code>Mtub</code>/<code>zpub</code> (Litecoin), <code>dgub</code> (Dogecoin),
+<code>tpub</code>/<code>upub</code>/<code>vpub</code> on testnets, plain <code>xpub</code> for Taproot. This is
+what Sparrow, Electrum or a block explorer import as watch-only.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-18">Parameters<a href="#parameters-18" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="coin-3">coin<a href="#coin-3" class="hash-link" aria-label="Direct link to coin" title="Direct link to coin" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoCoin"><code>UtxoCoin</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-3">network<a href="#network-3" class="hash-link" aria-label="Direct link to network" title="Direct link to network" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoNetwork"><code>UtxoNetwork</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="addresstype-2">addressType<a href="#addresstype-2" class="hash-link" aria-label="Direct link to addressType" title="Direct link to addressType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoAddressType"><code>UtxoAddressType</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="account-1">account<a href="#account-1" class="hash-link" aria-label="Direct link to account" title="Direct link to account" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-20">Returns<a href="#returns-20" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportutxodescriptors">exportUtxoDescriptors()<a href="#exportutxodescriptors" class="hash-link" aria-label="Direct link to exportUtxoDescriptors()" title="Direct link to exportUtxoDescriptors()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>exportUtxoDescriptors</strong>(<code>coin</code>, <code>network</code>, <code>addressType</code>, <code>account</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/UtxoDescriptors"><code>UtxoDescriptors</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7431</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Watch-only output descriptors of an account (BIP-380 with key origin
+and checksum): <code>wpkh([fp/84&#x27;/0&#x27;/0&#x27;]xpub…/0/*)#…</code> and so on. This is
+what Bitcoin Core (<code>importdescriptors</code>), Sparrow and BDK import.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-19">Parameters<a href="#parameters-19" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="coin-4">coin<a href="#coin-4" class="hash-link" aria-label="Direct link to coin" title="Direct link to coin" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoCoin"><code>UtxoCoin</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="network-4">network<a href="#network-4" class="hash-link" aria-label="Direct link to network" title="Direct link to network" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoNetwork"><code>UtxoNetwork</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="addresstype-3">addressType<a href="#addresstype-3" class="hash-link" aria-label="Direct link to addressType" title="Direct link to addressType" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/UtxoAddressType"><code>UtxoAddressType</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="account-2">account<a href="#account-2" class="hash-link" aria-label="Direct link to account" title="Direct link to account" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-21">Returns<a href="#returns-21" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/UtxoDescriptors"><code>UtxoDescriptors</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportxpub">exportXpub()<a href="#exportxpub" class="hash-link" aria-label="Direct link to exportXpub()" title="Direct link to exportXpub()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>exportXpub</strong>(<code>path</code>): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7442</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Extended public key (Base58 <code>xpub…</code>) at <code>path</code>, for watch-only use.
+For chain-specific prefixes (<code>zpub</code>, <code>Ltub</code>, <code>dgub</code>…) use
+<code>exportUtxoAccountXpub</code>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-20">Parameters<a href="#parameters-20" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="path-12">path<a href="#path-12" class="hash-link" aria-label="Direct link to path" title="Direct link to path" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-22">Returns<a href="#returns-22" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="isdestroyed">isDestroyed()<a href="#isdestroyed" class="hash-link" aria-label="Direct link to isDestroyed()" title="Direct link to isDestroyed()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>isDestroyed</strong>(): <code>boolean</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7443</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-23">Returns<a href="#returns-23" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>boolean</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="masterfingerprint">masterFingerprint()<a href="#masterfingerprint" class="hash-link" aria-label="Direct link to masterFingerprint()" title="Direct link to masterFingerprint()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>masterFingerprint</strong>(): <code>string</code></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7448</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>BIP-32 fingerprint of the master key (8 hex chars), the value PSBT
+creators put in <code>bip32_derivation</code> so <code>signPsbt</code> finds our inputs.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-24">Returns<a href="#returns-24" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="signpsbtwithpolicy">signPsbtWithPolicy()<a href="#signpsbtwithpolicy" class="hash-link" aria-label="Direct link to signPsbtWithPolicy()" title="Direct link to signPsbtWithPolicy()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>signPsbtWithPolicy</strong>(<code>psbt</code>, <code>finalize</code>, <code>policy</code>): <a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/SignedPsbt"><code>SignedPsbt</code></a></p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7462</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Signs every input of a base64 PSBT whose <code>bip32_derivation</code> (or
+Taproot <code>tap_key_origins</code>) points at this wallet&#x27;s master fingerprint
+and whose script pays to the derived key. Works for BTC, LTC, DOGE.
+With <code>finalize</code>, signed inputs are finalized and, once all inputs are
+final, the raw transaction is returned for broadcast.</p>
+<p><code>policy</code> must scope the call: <code>coin</code> (and <code>network</code>) to derive only
+that chain&#x27;s keys, or <code>allow_any_coin_type</code> for any origin path under
+this wallet; refused otherwise, before any derivation. SegWit v0
+inputs need a full previous transaction unless <code>trust_witness_utxo</code>.
+Refuses BIP-322 message transactions (use <code>sign_message</code>).</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-21">Parameters<a href="#parameters-21" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="psbt">psbt<a href="#psbt" class="hash-link" aria-label="Direct link to psbt" title="Direct link to psbt" translate="no">​</a></h5>
+<p><code>string</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="finalize">finalize<a href="#finalize" class="hash-link" aria-label="Direct link to finalize" title="Direct link to finalize" translate="no">​</a></h5>
+<p><code>boolean</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="policy">policy<a href="#policy" class="hash-link" aria-label="Direct link to policy" title="Direct link to policy" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/PsbtSigningPolicy"><code>PsbtSigningPolicy</code></a></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-25">Returns<a href="#returns-25" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/SignedPsbt"><code>SignedPsbt</code></a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="splitslip39">splitSlip39()<a href="#splitslip39" class="hash-link" aria-label="Direct link to splitSlip39()" title="Direct link to splitSlip39()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>splitSlip39</strong>(<code>groupThreshold</code>, <code>groups</code>, <code>passphrase</code>, <code>iterationExponent</code>): <code>string</code>[][]</p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7475</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Splits this wallet&#x27;s BIP-32 seed into SLIP-39 shares: one list of
+mnemonics per group; <code>group_threshold</code> groups, each meeting its own
+threshold, restore the wallet in any SLIP-39 wallet. <code>passphrase</code>
+encrypts the backup (printable ASCII; may be empty). A BIP-39
+wallet&#x27;s 64-byte seed gives 59-word shares; <code>generateSeed(16)</code> gives
+20 words. Gate behind user authentication: shares are secrets.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-22">Parameters<a href="#parameters-22" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="groupthreshold">groupThreshold<a href="#groupthreshold" class="hash-link" aria-label="Direct link to groupThreshold" title="Direct link to groupThreshold" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="groups">groups<a href="#groups" class="hash-link" aria-label="Direct link to groups" title="Direct link to groups" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/Slip39Group"><code>Slip39Group</code></a>[]</p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="passphrase">passphrase<a href="#passphrase" class="hash-link" aria-label="Direct link to passphrase" title="Direct link to passphrase" translate="no">​</a></h5>
+<p><code>string</code> | <code>undefined</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="iterationexponent">iterationExponent<a href="#iterationexponent" class="hash-link" aria-label="Direct link to iterationExponent" title="Direct link to iterationExponent" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-26">Returns<a href="#returns-26" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>string</code>[][]</p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="splitslip39async">splitSlip39Async()<a href="#splitslip39async" class="hash-link" aria-label="Direct link to splitSlip39Async()" title="Direct link to splitSlip39Async()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>splitSlip39Async</strong>(<code>groupThreshold</code>, <code>groups</code>, <code>passphrase</code>, <code>iterationExponent</code>, <code>asyncOpts_?</code>): <code>Promise</code>&lt;<code>string</code>[][]&gt;</p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7486</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Same as [<code>Self::split_slip39</code>], computed on a background thread (up
+to millions of PBKDF2 rounds with a high iteration exponent): a
+<code>Promise</code> in TypeScript.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-23">Parameters<a href="#parameters-23" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="groupthreshold-1">groupThreshold<a href="#groupthreshold-1" class="hash-link" aria-label="Direct link to groupThreshold" title="Direct link to groupThreshold" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="groups-1">groups<a href="#groups-1" class="hash-link" aria-label="Direct link to groups" title="Direct link to groups" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/type-aliases/Slip39Group"><code>Slip39Group</code></a>[]</p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="passphrase-1">passphrase<a href="#passphrase-1" class="hash-link" aria-label="Direct link to passphrase" title="Direct link to passphrase" translate="no">​</a></h5>
+<p><code>string</code> | <code>undefined</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="iterationexponent-1">iterationExponent<a href="#iterationexponent-1" class="hash-link" aria-label="Direct link to iterationExponent" title="Direct link to iterationExponent" translate="no">​</a></h5>
+<p><code>number</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="asyncopts_">asyncOpts_?<a href="#asyncopts_" class="hash-link" aria-label="Direct link to asyncOpts_?" title="Direct link to asyncOpts_?" translate="no">​</a></h5>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="signal">signal<a href="#signal" class="hash-link" aria-label="Direct link to signal" title="Direct link to signal" translate="no">​</a></h6>
+<p><code>AbortSignal</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-27">Returns<a href="#returns-27" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>Promise</code>&lt;<code>string</code>[][]&gt;</p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="verifymnemonicpassphraseasync">verifyMnemonicPassphraseAsync()<a href="#verifymnemonicpassphraseasync" class="hash-link" aria-label="Direct link to verifyMnemonicPassphraseAsync()" title="Direct link to verifyMnemonicPassphraseAsync()" translate="no">​</a></h3>
+<blockquote>
+<p><strong>verifyMnemonicPassphraseAsync</strong>(<code>passphrase</code>, <code>language</code>, <code>asyncOpts_?</code>): <code>Promise</code>&lt;<code>boolean</code>&gt;</p>
+</blockquote>
+<p>Defined in: <span>generated/wallet_core.ts:7497</span></p>
+<p><strong><code>Experimental</code></strong></p>
+<p>Checks a BIP-39 passphrase against this wallet without exporting its
+mnemonic. Seed stretching runs on a background thread.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="parameters-24">Parameters<a href="#parameters-24" class="hash-link" aria-label="Direct link to Parameters" title="Direct link to Parameters" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="passphrase-2">passphrase<a href="#passphrase-2" class="hash-link" aria-label="Direct link to passphrase" title="Direct link to passphrase" translate="no">​</a></h5>
+<p><code>string</code> | <code>undefined</code></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="language-1">language<a href="#language-1" class="hash-link" aria-label="Direct link to language" title="Direct link to language" translate="no">​</a></h5>
+<p><a class="" href="/react-native-wallet-core/api/lowLevel/enumerations/Bip39Language"><code>Bip39Language</code></a></p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="asyncopts_-1">asyncOpts_?<a href="#asyncopts_-1" class="hash-link" aria-label="Direct link to asyncOpts_?" title="Direct link to asyncOpts_?" translate="no">​</a></h5>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="signal-1">signal<a href="#signal-1" class="hash-link" aria-label="Direct link to signal" title="Direct link to signal" translate="no">​</a></h6>
+<p><code>AbortSignal</code></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="returns-28">Returns<a href="#returns-28" class="hash-link" aria-label="Direct link to Returns" title="Direct link to Returns" translate="no">​</a></h4>
+<p><code>Promise</code>&lt;<code>boolean</code>&gt;</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/react-native-wallet-core/api/lowLevel/interfaces/EvmSignerLike"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">EvmSignerLike</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/react-native-wallet-core/api/lowLevel/interfaces/SolanaSignerLike"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">SolanaSignerLike</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#methods" class="table-of-contents__link toc-highlight">Methods</a><ul><li><a href="#derivebip85hex" class="table-of-contents__link toc-highlight">deriveBip85Hex()</a></li><li><a href="#derivebip85mnemonic" class="table-of-contents__link toc-highlight">deriveBip85Mnemonic()</a></li><li><a href="#derivebip85mnemonicinlanguage" class="table-of-contents__link toc-highlight">deriveBip85MnemonicInLanguage()</a></li><li><a href="#derivebip85wif" class="table-of-contents__link toc-highlight">deriveBip85Wif()</a></li><li><a href="#derivebip85xprv" class="table-of-contents__link toc-highlight">deriveBip85Xprv()</a></li><li><a href="#derivecosmosaddress" class="table-of-contents__link toc-highlight">deriveCosmosAddress()</a></li><li><a href="#derivecosmossigner" class="table-of-contents__link toc-highlight">deriveCosmosSigner()</a></li><li><a href="#deriveevmsigner" class="table-of-contents__link toc-highlight">deriveEvmSigner()</a></li><li><a href="#derivepublickey" class="table-of-contents__link toc-highlight">derivePublicKey()</a></li><li><a href="#derivesolanaaddress" class="table-of-contents__link toc-highlight">deriveSolanaAddress()</a></li><li><a href="#derivesolanasigner" class="table-of-contents__link toc-highlight">deriveSolanaSigner()</a></li><li><a href="#derivestellaraddress" class="table-of-contents__link toc-highlight">deriveStellarAddress()</a></li><li><a href="#derivestellarsigner" class="table-of-contents__link toc-highlight">deriveStellarSigner()</a></li><li><a href="#derivetronaddress" class="table-of-contents__link toc-highlight">deriveTronAddress()</a></li><li><a href="#derivetronsigner" class="table-of-contents__link toc-highlight">deriveTronSigner()</a></li><li><a href="#deriveutxoaddress" class="table-of-contents__link toc-highlight">deriveUtxoAddress()</a></li><li><a href="#deriveutxosigner" class="table-of-contents__link toc-highlight">deriveUtxoSigner()</a></li><li><a href="#destroy" class="table-of-contents__link toc-highlight">destroy()</a></li><li><a href="#exportmnemonic" class="table-of-contents__link toc-highlight">exportMnemonic()</a></li><li><a href="#exportmultisigkey" class="table-of-contents__link toc-highlight">exportMultisigKey()</a></li><li><a href="#exportutxoaccountxpub" class="table-of-contents__link toc-highlight">exportUtxoAccountXpub()</a></li><li><a href="#exportutxodescriptors" class="table-of-contents__link toc-highlight">exportUtxoDescriptors()</a></li><li><a href="#exportxpub" class="table-of-contents__link toc-highlight">exportXpub()</a></li><li><a href="#isdestroyed" class="table-of-contents__link toc-highlight">isDestroyed()</a></li><li><a href="#masterfingerprint" class="table-of-contents__link toc-highlight">masterFingerprint()</a></li><li><a href="#signpsbtwithpolicy" class="table-of-contents__link toc-highlight">signPsbtWithPolicy()</a></li><li><a href="#splitslip39" class="table-of-contents__link toc-highlight">splitSlip39()</a></li><li><a href="#splitslip39async" class="table-of-contents__link toc-highlight">splitSlip39Async()</a></li><li><a href="#verifymnemonicpassphraseasync" class="table-of-contents__link toc-highlight">verifyMnemonicPassphraseAsync()</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/react-native-wallet-core/getting-started/quick-start">Quick start</a></li><li class="footer__item"><a class="footer__link-item" href="/react-native-wallet-core/recipes">Recipes</a></li><li class="footer__item"><a class="footer__link-item" href="/react-native-wallet-core/security">Security</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">MIT OR Apache-2.0</div></div></div></footer></div>
+</body>
+</html>
