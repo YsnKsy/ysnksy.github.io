@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yassine Kassy · Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer: systems architecture and blockchain. Rust cores for React Native and WebAssembly; keys stay on the device, signing stays offline.">
+<meta property="og:title" content="Yassine Kassy · Senior Software Engineer">
+<meta property="og:description" content="Systems architecture & blockchain. Keys stay on the device. Signing stays offline.">
+<meta property="og:url" content="https://ysnksy.github.io/">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#0F1A26">
+<link rel="canonical" href="https://ysnksy.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1A26'/%3E%3Cg fill='none' stroke='%233DD9C1' stroke-width='3.5' stroke-linecap='square'%3E%3Cpath d='M8 18V8h10M46 8h10v10M56 46v10H46M18 56H8V46'/%3E%3Ccircle cx='25' cy='32' r='8'/%3E%3Cpath d='M33 32h18M45 32v7M51 32v5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0F1A26;--bg2:#13263A;--grid:#1B3047;--card:#132536;--line:#22405c;
+    --accent:#3DD9C1;--accent2:#7C9CFF;--text:#E8F1F5;--muted:#8AA4B8;
+    --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+    --sans:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme:light){
+    :root{--bg:#F5FAF9;--bg2:#E3F2EF;--grid:#DCEAE7;--card:#FFFFFF;--line:#cfe2de;
+      --accent:#0E7C6B;--accent2:#3B5BDB;--text:#0F1A26;--muted:#4A6275;color-scheme:light}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:32px 32px;background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(60% 50% at 75% 20%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),
+               linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 55%,transparent)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 28px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:600 14px var(--mono)}
+  nav .brand{color:var(--text);display:flex;gap:10px;align-items:center}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--accent);text-decoration:none}
+
+  .hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;
+    min-height:min(68vh,560px);padding:40px 0 40px}
+  .hero::before,.hero::after{content:"";position:absolute;width:30px;height:30px;border:3px solid var(--accent)}
+  .hero::before{top:8px;left:-14px;border-right:0;border-bottom:0}
+  .hero::after{bottom:24px;right:-14px;border-left:0;border-top:0}
+  .hello{font:600 15px var(--mono);letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+  h1{font:800 clamp(44px,7.4vw,84px)/1.02 var(--sans);letter-spacing:-.03em;margin:0;
+    background:linear-gradient(90deg,var(--text) 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:clamp(18px,2.2vw,22px);color:var(--muted);margin:14px 0 22px}
+  .roles{position:relative;height:28px;font:500 16px var(--mono)}
+  .roles span{position:absolute;left:0;opacity:0;animation:cycle 12s infinite}
+  .roles span:nth-child(2){animation-delay:4s}
+  .roles span:nth-child(3){animation-delay:8s}
+  .term{margin-top:22px;font:500 16px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden}
+  .term b{color:var(--accent)}
+  .term .typed{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;animation:type 8s steps(48) infinite}
+  .term .cur{display:inline-block;width:9px;height:17px;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;gap:9px;align-items:center;padding:11px 18px;border-radius:10px;font:600 15px var(--sans);
+    border:1.5px solid var(--line);background:var(--card);color:var(--text);transition:transform .15s,border-color .15s}
+  .btn:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  .chain{display:grid;grid-template-columns:1fr 1fr;gap:46px 56px;position:relative}
+  .blk{position:relative;background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:12px;padding:14px 16px 16px;opacity:0;animation:pop .7s cubic-bezier(.2,.8,.2,1) forwards;
+    box-shadow:0 10px 30px -18px color-mix(in srgb,var(--accent) 60%,transparent)}
+  .blk:nth-child(even){border-left-color:var(--accent2)}
+  .blk small{display:block;font:600 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+  .blk code{font:700 16px var(--mono);color:var(--text)}
+  .blk i{display:block;height:5px;border-radius:3px;background:var(--accent);opacity:.35;margin-top:8px}
+  .blk::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
+  .blk:nth-child(1){animation-delay:.3s}.blk:nth-child(2){animation-delay:.65s}
+  .blk:nth-child(3){animation-delay:1.35s}.blk:nth-child(4){animation-delay:1s}
+  .lnk{position:absolute;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 10px);opacity:.5;height:2px}
+  .lnk.v{background:repeating-linear-gradient(180deg,var(--muted) 0 4px,transparent 4px 10px);width:2px;height:auto}
+  .lnk::after{content:"";position:absolute;inset:0;background:var(--accent);animation:pulse 2.4s linear infinite}
+  .lnk.h1{top:calc(25% - 24px);left:calc(50% - 28px);width:56px}
+  .lnk.v1{top:calc(50% - 23px);height:46px;left:75%}
+  .lnk.h2{bottom:calc(25% - 24px);left:calc(50% - 28px);width:56px}
+  .lnk.h1::after{clip-path:inset(0 100% 0 0);animation-name:runh}
+  .lnk.h2::after{clip-path:inset(0 0 0 100%);animation-name:runh2;animation-delay:1.6s}
+  .lnk.v1::after{clip-path:inset(0 0 100% 0);animation-name:runv;animation-delay:.8s}
+
+  section{padding:56px 0}
+  h2{font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+  .about p{margin:0 0 14px;font-size:19px}
+  pre{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px;overflow:auto;font:500 14.5px/1.65 var(--mono)}
+  .k{color:#ff7b72}.t{color:var(--accent2)}.s{color:var(--accent)}.c{color:var(--muted)}
+  @media (prefers-color-scheme:light){.k{color:#cf222e}}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card.big{grid-column:span 2}
+  .card h3{margin:0;font:700 20px var(--sans)}
+  .card h3 a{color:var(--text)}
+  .card p{margin:0;color:var(--muted)}
+  .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .tag{font:600 12px var(--mono);padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--accent)}
+  .stat{font:700 13px var(--mono);color:var(--text)}
+
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .layer{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+  .layer h4{margin:0 0 8px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+  .layer p{margin:0;color:var(--muted);font-size:15px}
+
+  footer{padding:48px 0 60px;text-align:center;color:var(--muted);font:500 14px var(--mono)}
+  footer .belief{font:700 clamp(20px,3vw,28px) var(--sans);color:var(--text);margin-bottom:18px}
+  footer .belief span{color:var(--accent)}
+  .links{display:flex;justify-content:center;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+
+  @keyframes cycle{0%{opacity:0;transform:translateY(6px)}3%,30%{opacity:1;transform:none}33%,100%{opacity:0}}
+  @keyframes type{0%{width:0}35%,90%{width:48ch}100%{width:0}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+  @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes runh{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+  @keyframes runh2{0%{clip-path:inset(0 0 0 100%)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+  @keyframes runv{0%{clip-path:inset(0 0 100% 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:0}
+    .about,.cards{grid-template-columns:1fr}
+    .card.big{grid-column:auto}
+    .stack{grid-template-columns:1fr 1fr}
+    nav ul{gap:14px}
+  }
+  @media (max-width:560px){.stack{grid-template-columns:1fr}nav ul li:not(:last-child){display:none}.term{font-size:13px}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .blk{opacity:1}.roles span:first-child{opacity:1}.term .typed{width:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" style="color:var(--accent)"><path d="M8 18V8h10M46 8h10v10M56 46v10H46M18 56H8V46"/><circle cx="25" cy="32" r="8"/><path d="M33 32h18M45 32v7M51 32v5"/></g></svg>
+      ysnksy
+    </a>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="https://ysnksy.github.io/react-native-wallet-core/">docs ↗</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <p class="hello">&gt; HELLO, WORLD — I'M</p>
+      <h1>Yassine Kassy</h1>
+      <p class="sub">Senior Software Engineer · Systems Architecture &amp; Blockchain</p>
+      <div class="roles" aria-hidden="true">
+        <span>Rust cores · React Native over JSI · WebAssembly</span>
+        <span>Bitcoin · EVM · Solana · Cosmos · Stellar · Tron</span>
+        <span>Keys stay on the device. Signing stays offline.</span>
+      </div>
+      <div class="term" aria-hidden="true"><b>$</b> <span class="typed">cargo build --release --target aarch64-apple-ios</span><span class="cur"></span></div>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/YsnKsy">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/yassinekassy/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://ysnksy.github.io/react-native-wallet-core/">Wallet core docs →</a>
+      </div>
+    </div>
+
+    <div class="chain" aria-hidden="true">
+      <div class="blk"><small>block #18204311</small><code>0x3f9a…c1e7</code><i style="width:55%"></i></div>
+      <div class="blk"><small>block #18204312</small><code>0xa41d…07b2</code><i style="width:72%"></i></div>
+      <div class="blk"><small>block #18204314</small><code>0x07c2…e9d4</code><i style="width:64%"></i></div>
+      <div class="blk"><small>block #18204313</small><code>0x9be0…5f3c</code><i style="width:84%"></i></div>
+      <span class="lnk h1"></span><span class="lnk v v1"></span><span class="lnk h2"></span>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I build the layer under wallets and apps: cryptography in <strong>Rust</strong>, exposed to <strong>React Native</strong> over JSI and to the web as <strong>WebAssembly</strong>, tested byte for byte against independent implementations.</p>
+        <p>Senior Software Engineer at <strong>Desjardins</strong>, based in Canada. From Android system settings to multi-chain signing, I like the parts that have to be right.</p>
+      </div>
+<pre><code><span class="k">pub const</span> <span class="t">ME</span>: <span class="t">Engineer</span> = <span class="t">Engineer</span> {
+    name:   <span class="s">"Yassine Kassy"</span>,
+    role:   <span class="s">"Senior Software Engineer"</span>,
+    focus:  [<span class="s">"systems"</span>, <span class="s">"blockchain"</span>, <span class="s">"mobile"</span>],
+    belief: <span class="s">"Keys stay on the device."</span>,
+};
+<span class="c">// signing stays offline</span></code></pre>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Featured work</h2>
+    <div class="cards">
+      <article class="card big">
+        <h3><a href="https://ysnksy.github.io/react-native-wallet-core/">react-native-wallet-core</a></h3>
+        <p>Non-custodial multi-chain wallet core for React Native: keys in Rust, signing offline.</p>
+        <ul>
+          <li>Bitcoin, Litecoin, Dogecoin, Dash, DigiByte, Ravencoin, EVM, Solana, Tron, Cosmos SDK, Stellar</li>
+          <li>One Rust crate, two runtimes: JSI via uniffi on iOS &amp; Android, WebAssembly on web &amp; Node</li>
+          <li>Cross-tested against viem, ethers, @solana/kit, bitcoinjs-lib and CosmJS; fuzzed parsers; Secure Enclave &amp; Android Keystore storage</li>
+        </ul>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">TypeScript</span><span class="tag">WebAssembly</span><span class="tag">uniffi</span></div>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/YsnKsy/react-native-location-enabler">react-native-location-enabler</a></h3>
+        <p>Makes sure an Android device's settings match an app's location needs (GPS, Wi‑Fi scanning) without leaving the app.</p>
+        <p class="stat">★ 162 · ⑂ 24</p>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">Android</span></div>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/YsnKsy/convertmad">convertmad</a></h3>
+        <p>Converts Moroccan Dirham to its subunits (centime, rial) and back.</p>
+        <div class="tags"><span class="tag">TypeScript</span></div>
+      </article>
+      <article class="card big">
+        <h3><a href="https://github.com/react-native-community/directory">React Native Directory</a></h3>
+        <p>Contributor to the community's searchable directory of React Native libraries.</p>
+        <div class="tags"><span class="tag">Open source</span><span class="tag">React Native</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Toolbox</h2>
+    <div class="stack">
+      <div class="layer"><h4>Core</h4><p>Rust · Go · uniffi · wasm-bindgen · secp256k1 · ed25519 · BIP‑32/39/44 · PSBT</p></div>
+      <div class="layer"><h4>Mobile</h4><p>React Native (New Architecture, JSI, TurboModules) · Expo · Swift · Kotlin</p></div>
+      <div class="layer"><h4>Web3</h4><p>EVM (viem, ethers) · Solana · Bitcoin &amp; UTXO chains · Cosmos SDK · Stellar · go-ethereum</p></div>
+      <div class="layer"><h4>Quality</h4><p>Property tests · cargo-fuzz · cross-implementation tests · supply-chain CI</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="belief">Keys stay on the device. <span>Signing stays offline.</span></div>
+    <div class="links">
+      <a class="btn" href="https://github.com/YsnKsy">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/yassinekassy/">LinkedIn</a>
+      <a class="btn" href="https://ysnksy.github.io/react-native-wallet-core/">Docs</a>
+    </div>
+    <div>© Yassine Kassy · no trackers, no cookies</div>
+  </footer>
+</div>
+</body>
+</html>
