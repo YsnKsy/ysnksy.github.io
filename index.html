@@ -115,6 +115,20 @@
   .layer h4{margin:0 0 8px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
   .layer p{margin:0;color:var(--muted);font-size:15px}
 
+  .timeline{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;
+    background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}
+  .timeline li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:0 0 26px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:4px;
+    background:var(--bg);border:2px solid var(--accent2)}
+  .timeline li.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .when{font:600 13px/1.9 var(--mono);color:var(--muted)}
+  .timeline h3{margin:0;font:700 18px var(--sans)}
+  .timeline h3 span{color:var(--accent);font-weight:600}
+  .timeline p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+
   footer{padding:48px 0 60px;text-align:center;color:var(--muted);font:500 14px var(--mono)}
   footer .belief{font:700 clamp(20px,3vw,28px) var(--sans);color:var(--text);margin-bottom:18px}
   footer .belief span{color:var(--accent)}
@@ -133,10 +147,12 @@
     .about,.cards{grid-template-columns:1fr}
     .card.big{grid-column:auto}
     .stack{grid-template-columns:1fr 1fr}
+    .creds{grid-template-columns:1fr}
     nav ul{gap:14px}
   }
   @media (max-width:560px){
     .stack{grid-template-columns:1fr}
+    .timeline li{grid-template-columns:1fr;gap:2px}
     nav ul li:not(:last-child){display:none}
     .hero{padding:24px 0 32px;gap:36px}
     .hero::before{left:-10px}.hero::after{right:-10px;bottom:12px}
@@ -168,6 +184,7 @@
     <ul>
       <li><a href="#about">about</a></li>
       <li><a href="#work">work</a></li>
+      <li><a href="#experience">experience</a></li>
       <li><a href="#stack">stack</a></li>
       <li><a href="https://ysnksy.github.io/react-native-wallet-core/">docs ↗</a></li>
     </ul>
@@ -211,7 +228,7 @@
     <div class="about">
       <div>
         <p>I build the layer under wallets and apps: cryptography in <strong>Rust</strong>, exposed to <strong>React Native</strong> over JSI and to the web as <strong>WebAssembly</strong>, tested byte for byte against independent implementations.</p>
-        <p>Senior Software Engineer at <strong>Desjardins</strong>, based in Canada. From Android system settings to multi-chain signing, I like the parts that have to be right.</p>
+        <p>Senior Software Engineer at <strong>Desjardins</strong>, based in Canada, shipping software since 2011. From Android system settings to multi-chain signing, I like the parts that have to be right.</p>
       </div>
 <pre><code><span class="k">pub const</span> <span class="t">ME</span>: <span class="t">Engineer</span> = <span class="t">Engineer</span> {
     name:   <span class="s">"Yassine Kassy"</span>,
@@ -252,6 +269,41 @@
         <p>Contributor to the community's searchable directory of React Native libraries.</p>
         <div class="tags"><span class="tag">Open source</span><span class="tag">React Native</span></div>
       </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li class="now">
+        <div class="when">2021 — now</div>
+        <div><h3>Desjardins <span>· Senior Frontend Developer</span></h3><p>JavaScript · TypeScript · Lévis, Québec</p></div>
+      </li>
+      <li>
+        <div class="when">2020 — 2021</div>
+        <div><h3>Self-employed <span>· Full Stack Developer</span></h3></div>
+      </li>
+      <li>
+        <div class="when">2018 — 2020</div>
+        <div><h3>JDC SA <span>· JavaScript Developer</span></h3><p>Marrakech, Morocco</p></div>
+      </li>
+      <li>
+        <div class="when">2018</div>
+        <div><h3>BeMore Consulting <span>· Lead Software Developer</span></h3><p>Agadir, Morocco</p></div>
+      </li>
+      <li>
+        <div class="when">2013 — 2017</div>
+        <div><h3>Self-employed <span>· Full Stack Developer</span></h3></div>
+      </li>
+      <li>
+        <div class="when">2011 — 2013</div>
+        <div><h3>D2Technologie <span>· Programmer Analyst</span></h3><p>Also VoIP / ToIP administrator (Asterisk servers), after starting as a web developer intern · Montréal area</p></div>
+      </li>
+    </ol>
+    <div class="creds">
+      <div class="layer"><h4>Education</h4><p>A.E.C., Programmer Analyst &amp; Database Administrator · Montreal College of Management and Technology (2008 — 2010)</p></div>
+      <div class="layer"><h4>Education</h4><p>Computer Science Technology · LaSalle College, Montréal</p></div>
+      <div class="layer"><h4>Certifications</h4><p>React Native Certified · ReactJS Certified</p></div>
     </div>
   </section>
 
